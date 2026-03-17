@@ -1,0 +1,115 @@
+h1, h2 {
+    font-family: cursive;
+}
+
+.description {
+    font-family: 'Times New Roman', Times, serif;
+    color : rgb(0, 0, 0);
+    font-size: 20px;
+}
+
+
+/* Making carousel images have animation (change opacity) */
+.carousel {
+  position: relative;
+  width: min(100%, 900px);
+  margin: 0 auto;
+  overflow: hidden;
+  aspect-ratio: 2 / 1;
+}
+
+.carousel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  animation: slide 15s infinite;
+}
+
+.carousel img:nth-child(1) { animation-delay: 0s; }
+.carousel img:nth-child(2) { animation-delay: 5s; }
+.carousel img:nth-child(3) { animation-delay: 10s; }
+
+@keyframes slide {
+  0%   { opacity: 0; }
+  10%  { opacity: 1; }
+  20%  { opacity: 1; }
+  30%  { opacity: 1; }
+  40%  { opacity: 0; }
+  100% { opacity: 0; }
+}
+
+.heading2 {
+background-color: rgb(255, 196, 0);
+font-size: 50px;
+text-align: center;
+}
+
+.menutitle {
+  font-size: 75px;
+  text-align: center;
+  font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  background-color: rgb(255, 196, 0);
+  padding: 10px;
+}
+
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.75rem;
+  text-decoration: none;
+  color: inherit;
+  border-radius: 0.35rem;
+  transition: background-color 160ms ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+
+/* Changing the screen size for different devices, changing the menu sizes, etc,  */
+@media (max-width: 900px) {
+  .nav {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+  }
+
+  .menutitle {
+    font-size: 60px;
+  }
+
+  .heading2 {
+    font-size: 38px;
+  }
+}
+
+@media (max-width: 600px) {
+  h1, h2 {
+    font-size: 1.8rem;
+  }
+
+  .description {
+    font-size: 1.05rem;
+    padding: 0 12px;
+  }
+
+  .menutitle {
+    font-size: 42px;
+    line-height: 1.1;
+    padding: 0 16px;
+  }
+
+  .carousel {
+    aspect-ratio: 3 / 2;
+  }
+}
